@@ -1,0 +1,31 @@
+﻿@model BookingResponse
+
+<h2>Delete Booking</h2>
+
+<div class="alert alert-danger">
+    Yakin mau hapus booking ini?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Room</th>
+        <td>@Model.RoomName</td>
+    </tr>
+    <tr>
+        <th>Date</th>
+        <td>@Model.BookingDate.ToShortDateString()</td>
+    </tr>
+    <tr>
+        <th>User</th>
+        <td>@Model.UserName</td>
+    </tr>
+    <tr>
+        <th>Description</th>
+        <td>@Model.Description</td>
+    </tr>
+</table>
+
+<form method="post">
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

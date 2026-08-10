@@ -1,0 +1,30 @@
+﻿@model RoomBookingSystem.DTO.Requests.RoomRequest
+
+<div class="card shadow-lg border-0 p-4">
+    <h4 class="mb-3">Edit Room</h4>
+
+    <input type="hidden" asp-for="RoomId" />
+
+    <div class="mb-3">
+        <label>Room Name</label>
+        <input asp-for="RoomName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Capacity</label>
+        <input asp-for="Capacity" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Location</label>
+        <input asp-for="Location" class="form-control" />
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+        <button class="btn btn-primary">Update</button>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

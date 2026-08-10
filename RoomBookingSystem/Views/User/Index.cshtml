@@ -1,0 +1,102 @@
+﻿@model List<UserResponse>
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">User Management</h5>
+
+            @* @if (User.IsInRole("Admin")) *@
+            @* { *@
+            @*     <a asp-action="Create" class="btn btn-success btn-sm"> *@
+            @*         + Add User *@
+            @*     </a> *@
+            @* } *@
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <th class="text-center">Action</th>
+                        }
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @{
+                        int no = (ViewBag.CurrentPage - 1) * 5 + 1;
+                    }
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@no</td>
+                                <td><strong>@item.Name</strong></td>
+                                <td class="text-muted">@item.Email</td>
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <td class="text-center">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.UserId"
+                                           class="btn btn-sm btn-outline-warning me-1">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.UserId"
+                                           onclick="return confirm('Yakin mau hapus?')"
+                                           class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </a>
+                                    </td>
+                                }
+                            </tr>
+                            no++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">
+                                No users found
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="card-footer text-center">
+            <nav>
+                <ul class="pagination justify-content-center mb-0">
+
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+
+</div>

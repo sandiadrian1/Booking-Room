@@ -1,0 +1,29 @@
+﻿@model RoomBookingSystem.DTO.Responses.RoomResponse
+
+<h2>Delete Room</h2>
+
+<div class="alert alert-danger">
+    Yakin mau hapus room ini?
+</div>
+
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <td>@Model.RoomName</td>
+    </tr>
+    <tr>
+        <th>Capacity</th>
+        <td>@Model.Capacity</td>
+    </tr>
+    <tr>
+        <th>Location</th>
+        <td>@Model.Location</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="RoomId" />
+
+    <button class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,155 @@
+﻿@using RoomBookingSystem.DTO.Responses
+@using RoomBookingSystem.Models
+@model PagedResult<BookingResponse>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">My Bookings</h4>
+
+    <a asp-action="Create" class="btn btn-success">
+        + Book Room
+    </a>
+</div>
+
+<!-- TABLE CARD -->
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Room</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Data.Any())
+                {
+                    foreach (var b in Model.Data)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@b.RoomName</strong>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    @b.BookingDate.ToString("dd MMM yyyy")
+                                </span>
+                            </td>
+
+                            <td class="text-muted">
+                                @(string.IsNullOrEmpty(b.Description) ? "-" : b.Description)
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+                                @if (b.Status == BookingStatus.Pending)
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                                else if (b.Status == BookingStatus.Approved)
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Rejected</span>
+                                }
+                            </td>
+
+                            <!-- ACTION -->
+                            <td class="text-center">
+                                @if (b.Status == BookingStatus.Pending)
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@b.BookingId"
+                                       class="btn btn-warning btn-sm me-1">
+                                        Edit
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@b.BookingId"
+                                          method="post"
+                                          style="display:inline;">
+                                        <button class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Cancel booking ini?')">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                }
+                                else if (b.Status == BookingStatus.Approved)
+                                {
+                                    <span class="badge bg-success-subtle text-success">
+                                        Locked
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger">
+                                        Rejected
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            No bookings yet <br />
+                            <a asp-action="Create" class="btn btn-primary btn-sm mt-2">
+                                Book your first room
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+@{
+    int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+    if (totalPages <= 0) totalPages = 1;
+
+    var start = Model.TotalCount == 0 ? 0 : (Model.PageNumber - 1) * Model.PageSize + 1;
+    var end = Model.TotalCount == 0 ? 0 : start + Model.Data.Count - 1;
+}
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+    <div class="text-muted">
+        Showing @Model.Data.Count of @Model.TotalCount bookings
+    </div>
+
+    <nav>
+        <ul class="pagination mb-0">
+
+            <li class="page-item @(Model.PageNumber == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(Model.PageNumber - 1)">
+                    Previous
+                </a>
+            </li>
+
+            <li class="page-item @(Model.PageNumber == Model.PageSize ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(Model.PageNumber + 1)">
+                    Next
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+
+</div>

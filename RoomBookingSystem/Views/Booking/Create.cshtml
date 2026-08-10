@@ -1,0 +1,59 @@
+﻿@model RoomBookingSystem.DTO.Requests.BookingRequest
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg border-0 p-4" style="width: 500px; border-radius:15px;">
+
+        <h3 class="text-center mb-4"> Book a Room</h3>
+
+        <form method="post">
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">User</label>
+                    <select asp-for="UserId" asp-items="ViewBag.Users" class="form-select">
+                        <option value="">-- Select User --</option>
+                    </select>
+                    <span asp-validation-for="UserId" class="text-danger small"></span>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Room</label>
+                <select asp-for="RoomId" asp-items="ViewBag.Rooms" class="form-control select2"></select>
+                    @* <option value="">-- Select Room --</option> *@
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Booking Date</label>
+                <input asp-for="BookingDate" type="date" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Required"></textarea>
+            </div>
+
+            <div class="d-grid gap-2 mt-3">
+                <button class="btn btn-success">Book Now</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+            $('.select2').select2({
+                placeholder: "Select Room",
+                allowClear: true
+            });
+        });
+    </script>
+}

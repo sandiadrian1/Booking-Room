@@ -1,0 +1,54 @@
+﻿@model UserResponse
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header text-center bg-primary text-white rounded-top-4">
+                    <h5 class="mb-0">My Profile</h5>
+                </div>
+
+                <div class="card-body text-center p-4">
+
+                    <img src="https://ui-avatars.com/api/?name=@Model.Name&background=0D8ABC&color=fff&size=128"
+                         class="rounded-circle shadow mb-3"
+                         width="110" height="110" />
+
+                    <h4 class="fw-bold mb-1">@Model.Name</h4>
+
+                    <p class="text-muted mb-3">@Model.Email</p>
+
+                    <hr />
+
+                    <div class="text-start px-2">
+
+                        <div class="mb-2">
+                            <small class="text-muted">Full Name</small>
+                            <div class="fw-semibold">@Model.Name</div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Email Address</small>
+                            <div class="fw-semibold">@Model.Email</div>
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="d-grid mt-4">
+                        <a asp-action="Edit" class="btn btn-primary rounded-pill">
+                             Edit Profile
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div></div>

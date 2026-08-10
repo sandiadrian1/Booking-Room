@@ -1,0 +1,180 @@
+﻿@using RoomBookingSystem.DTO.Responses
+@model PagedResult<BookingResponse>
+
+<div class="container mt-5">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Booking List</h3>
+        <a asp-action="Create" class="btn btn-success">+ Book Room</a>
+    </div>
+
+    <form method="get" class="row mb-3">
+
+        <div class="col-md-3">
+            <input type="date"
+                   name="date"
+                   class="form-control"
+                   value="@(ViewBag.SelectedDate != null ? ((DateTime)ViewBag.SelectedDate).ToString("yyyy-MM-dd") : "")" />
+        </div>
+
+        <div class="col-md-4">
+            <select name="roomId"
+                    class="form-control"
+                    asp-items="ViewBag.Rooms">
+                <option value="">-- All Rooms --</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100">Filter</button>
+        </div>
+
+    </form>
+    <!-- TABLE CARD -->
+    <div class="card shadow-lg border-0">
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Room</th>
+                        <th>Date</th>
+                        <th>User</th>
+                        <th>Description</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Data.Any())
+                    {
+                        @foreach (var b in Model.Data)
+                        {
+                            <tr>
+                                <td><strong>@b.RoomName</strong></td>
+
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        @b.BookingDate.ToString("dd MMM yyyy")
+                                    </span>
+                                </td>
+
+                                <td>@b.UserName</td>
+
+                                <td class="text-muted">
+                                    @(string.IsNullOrEmpty(b.Description) ? "-" : b.Description)
+                                </td>
+
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-route-id="@b.BookingId"
+                                       class="btn btn-warning btn-sm me-1">
+                                        Edit
+                                    </a>
+
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            onclick="confirmDelete(@b.BookingId)">
+                                        Delete
+                                    </button>
+
+                                    <form id="delete-form-@b.BookingId"
+                                          asp-action="Delete"
+                                          asp-route-id="@b.BookingId"
+                                          method="post">
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                No bookings found
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+
+        <div>
+            Showing @Model.Data.Count of @Model.TotalCount bookings
+        </div>
+
+        <nav>
+            <ul class="pagination mb-0">
+
+                <li class="page-item @(Model.PageNumber == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(Model.PageNumber - 1)">
+                        Previous
+                    </a>
+                </li>
+
+                @{
+                    int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                }
+
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-date="@ViewBag.SelectedDate"
+                           asp-route-roomId="@Context.Request.Query["roomId"]">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(Model.PageNumber == totalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(Model.PageNumber + 1)">
+                        Next
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/site.js"></script>
+}
+
+<style>
+    .card {
+        transition: 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .pagination .page-link {
+        border-radius: 8px;
+        margin: 0 2px;
+    }
+
+    .pagination .active .page-link {
+        background-color: #198754;
+        border-color: #198754;
+    }
+</style>
